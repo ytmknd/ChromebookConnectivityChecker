@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chromebook 疎通確認ツール</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1 data-i18n="title">Chromebook 疎通確認ツール</h1>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ja" aria-pressed="true">日本語</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2 data-i18n="selfHeading">この端末のアドレス</h2>
+      <dl class="self">
+        <dt>IPv4</dt><dd id="selfIpv4">-</dd>
+        <dt>IPv6</dt><dd id="selfIpv6">-</dd>
+      </dl>
+      <p id="selfNote" class="note"></p>
+      <button id="refreshSelf" type="button" class="secondary" data-i18n="refresh">再取得</button>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="pingHeading">相手端末へ疎通確認</h2>
+      <form id="pingForm">
+        <div class="row">
+          <label><span data-i18n="targetLabel">相手のIPアドレス</span>
+            <input id="target" type="text" inputmode="decimal" placeholder="例: 192.168.1.10" data-i18n-placeholder="targetPlaceholder" required autocomplete="off">
+          </label>
+        </div>
+        <div class="row opts">
+          <label><span data-i18n="portLabel">ポート</span>
+            <input id="port" type="number" min="1" max="65535" value="80">
+          </label>
+          <label><span data-i18n="countLabel">回数</span>
+            <input id="count" type="number" min="1" max="100" value="4">
+          </label>
+          <label><span data-i18n="timeoutLabel">タイムアウト(ms)</span>
+            <input id="timeout" type="number" min="200" max="30000" step="100" value="2000">
+          </label>
+          <label><span data-i18n="intervalLabel">間隔(ms)</span>
+            <input id="interval" type="number" min="0" max="10000" step="100" value="1000">
+          </label>
+        </div>
+        <div class="row buttons">
+          <button id="start" type="submit" data-i18n="start">PING 開始</button>
+          <button id="stop" type="button" class="secondary" disabled data-i18n="stop">停止</button>
+          <button id="clear" type="button" class="secondary" data-i18n="clear">ログ消去</button>
+        </div>
+      </form>
+      <div id="verdict" class="verdict" hidden></div>
+      <pre id="log" class="log" aria-live="polite"></pre>
+      <p class="note">
+        <span data-i18n="noteIcmp">※ ブラウザからはICMP（本来のping）を送信できないため、相手のポートへHTTP/TCP接続を試み、その応答（接続拒否を含む）の有無と往復時間で疎通を判定しています。</span><br>
+        <span data-i18n="notePermission">※ 初回は「ローカルネットワーク上のデバイスへのアクセス」の許可を求められます。「許可」を選んでください。</span>
+      </p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

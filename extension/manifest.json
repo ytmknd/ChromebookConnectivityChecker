@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Chromebook 疎通確認ツール",
+  "short_name": "疎通確認",
+  "version": "1.0.0",
+  "description": "自端末のIPアドレスを表示し、相手端末へ疎通確認（HTTP/TCP ping）を行います。",
+  "permissions": ["enterprise.networkingAttributes", "webRequest"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "疎通確認ツールを開く"
+  }
+}
