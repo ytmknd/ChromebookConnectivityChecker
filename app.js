@@ -288,7 +288,8 @@ function buildUrl(host, port) {
 }
 
 function fetchOpts(host, signal) {
-  const o = { mode: "no-cors", cache: "no-store", credentials: "omit", redirect: "manual", signal };
+  // 注意: no-cors では redirect: "manual" を指定しないこと（通信前に即エラーになり、許可ダイアログも出ない）
+  const o = { mode: "no-cors", cache: "no-store", credentials: "omit", signal };
   // ローカル宛てであることを明示（混在コンテンツ制限の対象外にし、許可ダイアログを出すため）
   if (isPrivateIPv4(host)) o.targetAddressSpace = "local";
   return o;

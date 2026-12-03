@@ -160,7 +160,8 @@ async function probe(host, port, timeoutMs, stopSignal) {
 
   const t0 = performance.now();
   try {
-    await fetch(url, { mode: "no-cors", cache: "no-store", credentials: "omit", redirect: "manual", signal: ctrl.signal });
+    // no-cors では redirect: "manual" を指定しないこと（通信前に即エラーになる）
+    await fetch(url, { mode: "no-cors", cache: "no-store", credentials: "omit", signal: ctrl.signal });
     return { status: "reply", rtt: performance.now() - t0, detail: "HTTP応答" };
   } catch (e) {
     const rtt = performance.now() - t0;
